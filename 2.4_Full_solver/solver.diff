@@ -1,0 +1,45 @@
+--- original
++++ continuous
+@@ -322,6 +322,7 @@
+     fused: Optional[bool] = None,
+     threshold: Optional[float] = None,
+     check_every: int = 5,
++    marginal_check=None,
+     return_n_iters: bool = False,
+     return_prelast: bool = False,
+     # Warm-start parameters (standard potentials, not shifted)
+@@ -401,6 +402,10 @@
+         - lambda_y: weight for label cost (default 0.0)
+         - Combined cost: C = lambda_x * ||x-y||² + lambda_y * W[label_x, label_y]
+     """
++    # MATH4995 experiment 1C. Callbacks receive standard potentials.
++    if marginal_check is not None and (check_every < 2 or threshold is not None
++                                       or last_extrapolation or use_epsilon_scaling):
++        raise ValueError("Use a fixed epsilon, interval >= 2 and no other stopping rule or extrapolation.")
+     n, d = x.shape
+     m = y.shape[0]
+ 
+@@ -527,6 +532,11 @@
+                 g_hat = g_hat - 0.5 * beta * (1.0 - damp_g)
+             n_iters_used += 1
+ 
++            # Count the initial full-weight update, then observe without restarting.
++            if marginal_check is not None and n_iters_used % check_every == 0:
++                if marginal_check(n_iters_used, f_hat + alpha, g_hat + beta):
++                    break
++
+             # Early stopping check (in shifted space)
+             if threshold is not None and (iter_idx + 1) % check_every == 0:
+                 if prev_f is None:
+@@ -655,6 +665,11 @@
+             g_hat = 0.5 * g_old + 0.5 * g_cand
+             n_iters_used += 1
+ 
++            # Count the initial full-weight update, then observe without restarting.
++            if marginal_check is not None and n_iters_used % check_every == 0:
++                if marginal_check(n_iters_used, f_hat + alpha, g_hat + beta):
++                    break
++
+             # Early stopping check
+             if threshold is not None and (iter_idx + 1) % check_every == 0:
+                 if prev_f is None:

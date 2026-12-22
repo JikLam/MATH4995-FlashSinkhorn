@@ -1,0 +1,1 @@
+{"epsilon":[4,1,0.25,0.1,0.04,0.01],"tol":0.001,"strict":0.0001,"cap":12000,"reference_cap":24000,"seconds":100,"reference_seconds":200,"interval":24,"seed":499520,"repetitions":3,"N":35000}

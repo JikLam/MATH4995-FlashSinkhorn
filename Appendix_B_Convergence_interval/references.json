@@ -1,0 +1,29 @@
+{
+  "499501": {
+    "source_relative_l1": 9.458151657036103e-05,
+    "target_relative_l1": 9.400210217061555e-05,
+    "total_plan_mass": 0.9999959284486384,
+    "dual_objective": 8.361855460391917,
+    "transport_cost": 8.034104510180965,
+    "unrepaired_plan_objective": 8.361804885627398,
+    "max_relative_l1": 9.458151657036103e-05
+  },
+  "499502": {
+    "source_relative_l1": 9.131266650755932e-05,
+    "target_relative_l1": 8.892614703125461e-05,
+    "total_plan_mass": 0.9999969401831635,
+    "dual_objective": 8.27443679672576,
+    "transport_cost": 7.948062335953938,
+    "unrepaired_plan_objective": 8.274406672942568,
+    "max_relative_l1": 9.131266650755932e-05
+  },
+  "499503": {
+    "source_relative_l1": 7.316869295666139e-05,
+    "target_relative_l1": 7.480415729706379e-05,
+    "total_plan_mass": 0.999997015509998,
+    "dual_objective": 8.236019502813878,
+    "transport_cost": 7.912839631366826,
+    "unrepaired_plan_objective": 8.235952454660179,
+    "max_relative_l1": 7.480415729706379e-05
+  }
+}

@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.pyc
+.env*
+.venv/
+runs/
+*.zip
+*.npz
+*.tar*
+samples/
+trips.csv
+selection.json
+results/
+*.log
+*.pem

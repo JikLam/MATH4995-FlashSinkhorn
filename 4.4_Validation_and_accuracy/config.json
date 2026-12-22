@@ -1,0 +1,1 @@
+{"N":35000,"epsilon":0.25,"seed":499525,"reps":3,"skip":0,"arms":[["zero",0,null,"zero"],["direct",800,0.001,"grid"],["soft",900,0.001,"grid"],["soft",750,0.0005,"grid"],["soft",500,0.0002,"lloyd"]]}

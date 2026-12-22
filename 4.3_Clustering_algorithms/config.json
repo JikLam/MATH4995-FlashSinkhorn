@@ -1,0 +1,1 @@
+{"N":35000,"epsilon":0.25,"seed":499522,"reps":3,"skip":0,"algorithms":["lloyd","mini","grid"],"batch":4096,"steps":20}

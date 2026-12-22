@@ -1,0 +1,1 @@
+{"seed": 4995, "sizes": [10000, 5000], "dims": [4, 64, 128], "eps": 0.1, "iterations": 10, "warmup": 10, "forward_repetitions": 50, "backward_repetitions": 30, "methods": ["flash_symmetric", "geomloss_online", "geomloss_tensorized", "flash_alternating", "ott_online"]}
